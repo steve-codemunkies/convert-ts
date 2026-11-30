@@ -16,6 +16,8 @@ The extension mirrors the behavior of the existing PowerShell and Bash scripts i
 - Shows a live `Now` item with current UTC epoch seconds and milliseconds
 - Adds a Copy action to each result item
 
+Launching the app directly (outside Command Palette) opens a WinUI window where any of Unix epoch seconds, milliseconds, UTC or local date/time can be entered and converted. Each conversion is added to a history table with a copy button for every value.
+
 The boundary value and timezone are user-configurable — see [Settings](#settings) below.
 
 ## Project layout
@@ -142,8 +144,10 @@ Add-AppxPackage -Register .\AppxManifest.xml -ForceUpdateFromAnyVersion
 Run the helper tests:
 
 ```powershell
-dotnet test .\command-palette\ConvertTs.Tests\ConvertTs.Tests.csproj
+dotnet test .\command-palette\ConvertTs.sln -c Release -p:Platform=x64 -p:GenerateAppxPackageOnBuild=false -p:EnableMsixTooling=false -p:WindowsAppSdkDeploymentManagerInitialize=false
 ```
+
+The Windows App SDK deployment manager is disabled for this unpackaged test run; the packaged application build keeps its normal initialization.
 
 ### Settings
 
