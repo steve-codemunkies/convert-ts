@@ -33,9 +33,9 @@ public sealed partial class MainWindow : Window
         }
 
         // The field the user last edited is the source for the next conversion.
-        source = sender == SecondsBox ? ConversionSource.Seconds
-            : sender == MillisecondsBox ? ConversionSource.Milliseconds
-            : sender == UtcBox ? ConversionSource.Utc
+        source = ReferenceEquals(sender, SecondsBox) ? ConversionSource.Seconds
+            : ReferenceEquals(sender, MillisecondsBox) ? ConversionSource.Milliseconds
+            : ReferenceEquals(sender, UtcBox) ? ConversionSource.Utc
             : ConversionSource.Local;
         StatusText.Text = string.Empty;
     }
