@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for more information.
 
 using Microsoft.CommandPalette.Extensions;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
 using Shmuelie.WinRTServer;
 using Shmuelie.WinRTServer.CsWinRT;
 using System;
@@ -37,7 +39,22 @@ public class Program
         }
         else
         {
-            Console.WriteLine("Not being launched as an extension... exiting.");
+            // Launched directly (e.g. from the Start menu): show the converter UI on an STA thread.
+            Thread uiThread = new(RunUi);
+            uiThread.SetApartmentState(ApartmentState.STA);
+            uiThread.Start();
+            uiThread.Join();
         }
+    }
+
+    private static void RunUi()
+    {
+        global::WinRT.ComWrappersSupport.InitializeComWrappers();
+        Application.Start(_ =>
+        {
+            DispatcherQueueSynchronizationContext context = new(DispatcherQueue.GetForCurrentThread());
+            SynchronizationContext.SetSynchronizationContext(context);
+            _ = new App();
+        });
     }
 }

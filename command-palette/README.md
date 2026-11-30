@@ -16,6 +16,8 @@ The extension mirrors the behavior of the existing PowerShell and Bash scripts i
 - Shows a live `Now` item with current UTC epoch seconds and milliseconds
 - Adds a Copy action to each result item
 
+Launching the app directly (outside Command Palette) opens a WinUI window where any of Unix epoch seconds, milliseconds, UTC or local date/time can be entered and converted. Each conversion is added to a history table with a copy button for every value.
+
 The boundary value and timezone are user-configurable — see [Settings](#settings) below.
 
 ## Project layout
