@@ -7,7 +7,24 @@ using Windows.ApplicationModel.DataTransfer;
 
 namespace ConvertTs;
 
-public sealed record ConversionRow(string Seconds, string Milliseconds, string Utc, string Local);
+public sealed class ConversionRow
+{
+    public ConversionRow(string seconds, string milliseconds, string utc, string local)
+    {
+        Seconds = seconds;
+        Milliseconds = milliseconds;
+        Utc = utc;
+        Local = local;
+    }
+
+    public string Seconds { get; set; }
+
+    public string Milliseconds { get; set; }
+
+    public string Utc { get; set; }
+
+    public string Local { get; set; }
+}
 
 public sealed partial class MainWindow : Window
 {
