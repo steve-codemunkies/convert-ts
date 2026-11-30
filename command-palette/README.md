@@ -144,8 +144,10 @@ Add-AppxPackage -Register .\AppxManifest.xml -ForceUpdateFromAnyVersion
 Run the helper tests:
 
 ```powershell
-dotnet test .\command-palette\ConvertTs.Tests\ConvertTs.Tests.csproj
+dotnet test .\command-palette\ConvertTs.sln -c Release -p:Platform=x64 -p:GenerateAppxPackageOnBuild=false -p:EnableMsixTooling=false -p:WindowsAppSdkDeploymentManagerInitialize=false
 ```
+
+The Windows App SDK deployment manager is disabled for this unpackaged test run; the packaged application build keeps its normal initialization.
 
 ### Settings
 
