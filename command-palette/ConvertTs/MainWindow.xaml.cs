@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
 using ConvertTs.Utilities;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -38,6 +39,7 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         Title = "Convert TS";
         ExtendsContentIntoTitleBar = false;
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "ConvertTs.ico"));
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 700));
         SetFields(UnixTimestampConverter.GetNowTimestamp(), null);
     }

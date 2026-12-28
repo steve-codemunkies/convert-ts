@@ -78,6 +78,8 @@ To regenerate the PNGs after changing either SVG, run (requires resvg — see [P
 
 The script rasterizes the SVGs with resvg and writes the fifteen PNGs into `ConvertTs/Assets`. The generated files are committed to the repo — icon generation is a design-time step, not part of the build or CI.
 
+`ConvertTs/Assets/ConvertTs.ico` supplies the standalone window icon. It is generated separately from the square PNG artwork and must also be updated when that artwork changes.
+
 ### Build
 
 Build the extension project:
@@ -87,6 +89,21 @@ dotnet build command-palette\ConvertTs\ConvertTs.csproj -c Debug /p:Platform=x64
 ```
 
 > Note: the project targets `net10.0-windows10.0.26100.0`. Ensure both the .NET 10 SDK and Windows SDK 10.0.26100.0 are installed before building (see [Prerequisites](#prerequisites)).
+
+### Debug in VS Code
+
+Open the repository root in VS Code and install the Microsoft C# extension. The **ConvertTS: Build Debug x64** task builds the project; building alone does not register the package.
+
+To launch and debug the standalone window, select **ConvertTS: Launch standalone (x64)** in **Run and Debug** and press **F5**. This builds an unpackaged Debug version in a separate output directory and starts it under the debugger, so startup breakpoints work. It does not update or register the Command Palette package.
+
+To debug the packaged app or extension instead:
+
+1. Publish and register the local Debug package using the steps in [Install into PowerToys Command Palette](#install-into-powertoys-command-palette-local). Repeat those steps after code changes to ensure the registered app and symbols match the build.
+2. Launch **convert-ts** from the Windows Start menu to open the standalone window.
+3. In **Run and Debug**, select **ConvertTS: Attach to packaged process**, press **F5**, and select the `ConvertTs.exe` process. If there are multiple instances, select the standalone window's process.
+4. Set breakpoints in the C# code and interact with the window.
+
+This attaches after startup, so it cannot catch breakpoints that have already run in `Program.Main` or the window constructor. To debug the Command Palette extension instead, start it from PowerToys and attach to its `ConvertTs.exe` process.
 
 ### Release build (same steps as CI)
 
