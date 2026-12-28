@@ -30,7 +30,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ConvertTs\ConvertTs.csproj">
-      <AdditionalProperties>GenerateAppxPackageOnBuild=false;EnableMsixTooling=false;SelfContained=false;PublishProfile=</AdditionalProperties>
+      <AdditionalProperties>GenerateAppxPackageOnBuild=false;EnableMsixTooling=false;SelfContained=false;PublishProfile=;WindowsAppSdkDeploymentManagerInitialize=false</AdditionalProperties>
     </ProjectReference>
   </ItemGroup>
 

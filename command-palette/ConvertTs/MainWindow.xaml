@@ -1,0 +1,110 @@
+<Window
+    x:Class="ConvertTs.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ConvertTs"
+    Title="Convert TS">
+    <Grid Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Convert Unix timestamps and dates" />
+
+        <Grid Grid.Row="1" ColumnSpacing="12" RowSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBox x:Name="SecondsBox" Header="Unix epoch seconds" TextChanged="OnFieldTextChanged" />
+            <TextBox x:Name="MillisecondsBox" Grid.Column="1" Header="Unix epoch milliseconds" TextChanged="OnFieldTextChanged" />
+            <TextBox x:Name="UtcBox" Grid.Row="1" Header="UTC date/time" PlaceholderText="2024-01-31T12:00:00Z" TextChanged="OnFieldTextChanged" />
+            <TextBox x:Name="LocalBox" Grid.Row="1" Grid.Column="1" Header="Local date/time" PlaceholderText="2024-01-31T12:00:00" TextChanged="OnFieldTextChanged" />
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12">
+            <Button x:Name="ConvertButton" Content="Convert" Style="{StaticResource AccentButtonStyle}" Click="OnConvertClicked" />
+            <Button Content="Now" Click="OnNowClicked" />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" RowSpacing="4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Conversions" />
+            <Grid Grid.Row="1" Padding="12,0" ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontWeight="SemiBold" Text="Seconds" />
+                <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="Milliseconds" />
+                <TextBlock Grid.Column="2" FontWeight="SemiBold" Text="UTC" />
+                <TextBlock Grid.Column="3" FontWeight="SemiBold" Text="Local" />
+            </Grid>
+            <ListView x:Name="HistoryList" Grid.Row="2" SelectionMode="None" ItemsSource="{x:Bind Rows}">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="local:ConversionRow">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" IsTextSelectionEnabled="True" Text="{x:Bind Seconds}" />
+                                <Button Grid.Column="1" Tag="{x:Bind Seconds}" Click="OnCopyClicked" Content="&#xE8C8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTipService.ToolTip="Copy seconds" AutomationProperties.Name="Copy seconds" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" IsTextSelectionEnabled="True" Text="{x:Bind Milliseconds}" />
+                                <Button Grid.Column="1" Tag="{x:Bind Milliseconds}" Click="OnCopyClicked" Content="&#xE8C8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTipService.ToolTip="Copy milliseconds" AutomationProperties.Name="Copy milliseconds" />
+                            </Grid>
+                            <Grid Grid.Column="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" IsTextSelectionEnabled="True" Text="{x:Bind Utc}" />
+                                <Button Grid.Column="1" Tag="{x:Bind Utc}" Click="OnCopyClicked" Content="&#xE8C8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTipService.ToolTip="Copy UTC" AutomationProperties.Name="Copy UTC" />
+                            </Grid>
+                            <Grid Grid.Column="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" IsTextSelectionEnabled="True" Text="{x:Bind Local}" />
+                                <Button Grid.Column="1" Tag="{x:Bind Local}" Click="OnCopyClicked" Content="&#xE8C8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTipService.ToolTip="Copy local" AutomationProperties.Name="Copy local" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+    </Grid>
+</Window>

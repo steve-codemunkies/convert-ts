@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ConvertTS: Launch standalone (x64)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "ConvertTS: Build standalone Debug x64",
+            "program": "${workspaceFolder}\\command-palette\\ConvertTs\\bin\\VSCodeDebug\\ConvertTs.exe",
+            "cwd": "${workspaceFolder}\\command-palette\\ConvertTs\\bin\\VSCodeDebug",
+            "stopAtEntry": false
+        },
+        {
+            "name": "ConvertTS: Attach to packaged process",
+            "type": "coreclr",
+            "request": "attach",
+            "processId": "${command:pickProcess}"
+        }
+    ]
+}
